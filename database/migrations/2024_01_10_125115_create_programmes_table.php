@@ -15,6 +15,10 @@ return new class extends Migration
     {
         Schema::create('programmes', function (Blueprint $table) {
             $table->id();
+            $table->string("secteur");
+            $table->string("titre");
+            $table->string("conenu");
+            $table->foreignId("candidat_id");
             $table->timestamps();
         });
     }

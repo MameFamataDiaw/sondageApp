@@ -1,1 +1,0 @@
-<h1>Admin programme page</h1>

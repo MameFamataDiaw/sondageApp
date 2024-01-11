@@ -21,10 +21,10 @@ class HomeController extends Controller
             $usertype=Auth()->user()->usertype;
 
             if ($usertype=='user') {
-                return view('dashboard');
+                return view('home.homepage');
             }
             elseif ($usertype=='admin') {
-                return view('admin.adminhome');
+                return view('admin.adminHome');
             }
             else {
                 return redirect()->back();
@@ -32,15 +32,19 @@ class HomeController extends Controller
         }
     }
 
+    public function homepage(){
+        return view('home.homepage');
+    }
+
     /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
-    {
-        return view("programme");
-    }
+    // public function create()
+    // {
+    //     return view("programme");
+    // }
 
     /**
      * Store a newly created resource in storage.

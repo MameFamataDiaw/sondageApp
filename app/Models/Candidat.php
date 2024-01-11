@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Candidat extends Model
 {
     use HasFactory;
+
+    protected $guarded = [];
+
+    public function programme(){
+        return $this->hasMany(Programme::class);
+    }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -15,9 +16,11 @@ use App\Http\Controllers\ProfileController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+route::get('/',[HomeController::class,'homepage']);
 
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
@@ -25,7 +28,7 @@ Route::get('/', function () {
 
 route::get('/home',[HomeController::class,'index'])->middleware('auth')->name('home');
 
-route::get('/programme',[HomeController::class,'create'])->middleware(['auth','admin']);
+// route::get('/programme',[HomeController::class,'create'])->middleware(['auth','admin']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -34,3 +37,10 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+//Route::resource('programmes', AdminController::class);
+route::get('/listeCandidats',[AdminController::class,'liste']);
+route::get('/ajouterCandidat',[AdminController::class,'ajouter']);
+route::get('/listeProgrammes',[AdminController::class,'index']);
+route::get('/ajouterProgramme',[AdminController::class,'create']);
+route::get('/programmePage',[AdminController::class,'index']);

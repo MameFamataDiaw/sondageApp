@@ -15,6 +15,11 @@ return new class extends Migration
     {
         Schema::create('candidats', function (Blueprint $table) {
             $table->id();
+            $table->string("photo");
+            $table->string("nom");
+            $table->string("prenom");
+            $table->string("parti");
+            $table->string("programmes");
             $table->timestamps();
         });
     }
