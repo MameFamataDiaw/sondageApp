@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Candidat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -17,7 +19,8 @@ class AdminController extends Controller
     }
     public function liste()
     {
-        return view('admin.candidats.listeCandidats');
+        $candidat = Candidat::all();
+        return view('admin.candidats.listeCandidats',compact('candidat'));
     }
 
     /**
@@ -43,6 +46,26 @@ class AdminController extends Controller
     public function store(Request $request)
     {
         //
+    }
+    public function storeCandidat(Request $request)
+    {
+        $user=Auth()->user();
+        $userid = $user->id;
+        $name = $user->name;
+        $usertype = $user->usertype;
+
+        $candidat = new Candidat;
+        $candidat->photo = $request->photo;
+        $candidat->prenom = $request->prenom;
+        $candidat->nom = $request->nom;
+        $candidat->parti = $request->parti;
+        $candidat->programme = $request->programme;
+        $candidat->user_id = $userid;
+        $candidat->name = $name;
+        $candidat->usertype = $usertype;
+        
+        $candidat->save();
+        return redirect()->back()->with('message','candidat added successfully');
     }
 
     /**
@@ -88,5 +111,11 @@ class AdminController extends Controller
     public function destroy($id)
     {
         //
+    }
+    public function deleteCandidat($id)
+    {
+        $candidat = Candidat::find($id);
+        $candidat->delete();
+        return redirect()->back()->with('message','candidat deleted successfully');
     }
 }

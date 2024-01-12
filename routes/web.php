@@ -41,6 +41,9 @@ require __DIR__.'/auth.php';
 //Route::resource('programmes', AdminController::class);
 route::get('/listeCandidats',[AdminController::class,'liste']);
 route::get('/ajouterCandidat',[AdminController::class,'ajouter']);
+route::post('/ajouterCandidat',[AdminController::class,'storeCandidat']);
+route::get('/deleteCandidat/{id}',[AdminController::class,'deleteCandidat']);
+
 route::get('/listeProgrammes',[AdminController::class,'index']);
 route::get('/ajouterProgramme',[AdminController::class,'create']);
 route::get('/programmePage',[AdminController::class,'index']);

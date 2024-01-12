@@ -17,8 +17,10 @@ return new class extends Migration
             $table->id();
             $table->string("secteur");
             $table->string("titre");
-            $table->string("conenu");
+            $table->longText("conenu");
             $table->foreignId("candidat_id");
+            // $table->string("user_id");
+            // $table->string("usertype");
             $table->timestamps();
         });
     }
