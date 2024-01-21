@@ -4,7 +4,7 @@
         <h2 class="h5 no-margin-bottom">Dashboard</h2>
       </div>
     </div>
-    <section class="no-padding-top no-padding-bottom">
+    {{-- <section class="no-padding-top no-padding-bottom">
       <div class="container-fluid">
         <div class="row">
           <div class="col-md-3 col-sm-6">
@@ -61,7 +61,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> --}}
     <section class="no-padding-bottom">
       <div class="container-fluid">
         <div class="row">
@@ -81,7 +81,7 @@
         </div>
       </div>
     </section>
-    <section class="no-padding-bottom">
+    {{-- <section class="no-padding-bottom">
       <div class="container-fluid">
         <div class="row">
           <div class="col-lg-6">
@@ -126,25 +126,27 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> --}}
     <section class="no-padding-bottom">
       <div class="container-fluid">
         <div class="row">
-          <div class="col-lg-4">
-            <div class="user-block block text-center">
-              <div class="avatar"><img src="img/avatar-1.jpg" alt="..." class="img-fluid">
-                <div class="order dashbg-2">1st</div>
-              </div><a href="#" class="user-title">
-                <h3 class="h5">Richard Nevoreski</h3><span>@richardnevo</span></a>
-              <div class="contributions">950 Contributions</div>
-              <div class="details d-flex">
-                <div class="item"><i class="icon-info"></i><strong>150</strong></div>
-                <div class="item"><i class="fa fa-gg"></i><strong>340</strong></div>
-                <div class="item"><i class="icon-flow-branch"></i><strong>460</strong></div>
+          @foreach ($candidat as $candidats)
+            <div class="col-lg-4">
+              <div class="user-block block text-center">
+                <div class="avatar"><img src="img/avatar-1.jpg" alt="..." class="img-fluid">
+                  <div class="order dashbg-2">1st</div>
+                </div><a href="#" class="user-title">
+                  <h3 class="h5">{{$candidats->prenom}} {{$candidats->nom}}</h3><span>{{$candidats->parti}}</span></a>
+                <div class="contributions"><a href="" data-toggle="modal" data-target="#myModal">Voir les programmes</a></div>
+                <div class="details d-flex">
+                  <div class="item"><i class="icon-info"></i><strong>150</strong></div>
+                  <div class="item"><i class="fa fa-gg"></i><strong>340</strong></div>
+                  <div class="item"><i class="icon-flow-branch"></i><strong>460</strong></div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-lg-4">
+          @endforeach
+          {{-- <div class="col-lg-4">
             <div class="user-block block text-center">
               <div class="avatar"><img src="img/avatar-4.jpg" alt="..." class="img-fluid">
                 <div class="order dashbg-1">2nd</div>
@@ -157,8 +159,8 @@
                 <div class="item"><i class="icon-flow-branch"></i><strong>272</strong></div>
               </div>
             </div>
-          </div>
-          <div class="col-lg-4">
+          </div> --}}
+          {{-- <div class="col-lg-4">
             <div class="user-block block text-center">
               <div class="avatar"><img src="img/avatar-6.jpg" alt="..." class="img-fluid">
                 <div class="order dashbg-4">3rd</div>
@@ -171,9 +173,9 @@
                 <div class="item"><i class="icon-flow-branch"></i><strong>190</strong></div>
               </div>
             </div>
-          </div>
+          </div> --}}
         </div>
-        <div class="public-user-block block">
+        {{-- <div class="public-user-block block">
           <div class="row d-flex align-items-center">                   
             <div class="col-lg-4 d-flex align-items-center">
               <div class="order">4th</div>
@@ -190,8 +192,8 @@
               </div>
             </div>
           </div>
-        </div>
-        <div class="public-user-block block">
+        </div> --}}
+        {{-- <div class="public-user-block block">
           <div class="row d-flex align-items-center">                   
             <div class="col-lg-4 d-flex align-items-center">
               <div class="order">5th</div>
@@ -208,8 +210,8 @@
               </div>
             </div>
           </div>
-        </div>
-        <div class="public-user-block block">
+        </div> --}}
+        {{-- <div class="public-user-block block">
           <div class="row d-flex align-items-center">                   
             <div class="col-lg-4 d-flex align-items-center">
               <div class="order">6th</div>
@@ -226,10 +228,10 @@
               </div>
             </div>
           </div>
-        </div>
+        </div> --}}
       </div>
     </section>
-    <section class="margin-bottom-sm">
+    {{-- <section class="margin-bottom-sm">
       <div class="container-fluid">
         <div class="row d-flex align-items-stretch">
           <div class="col-lg-4">
@@ -279,8 +281,8 @@
           </div>
         </div>
       </div>
-    </section>
-    <section class="no-padding-bottom">
+    </section> --}}
+    {{-- <section class="no-padding-bottom">
       <div class="container-fluid">
         <div class="row">
           <div class="col-lg-6">
@@ -342,7 +344,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> --}}
     <section>
       <div class="container-fluid">
         <div class="row">
@@ -376,3 +378,4 @@
         </div>
       </div>
     </section>
+    {{-- @include('admin.modal.candidat_programme') --}}

@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 use App\Models\User;
 
+use App\Models\Candidat;
+
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
@@ -21,10 +22,12 @@ class HomeController extends Controller
             $usertype=Auth()->user()->usertype;
 
             if ($usertype=='user') {
-                return view('home.homepage');
+                $candidat = Candidat::all();
+                return view('user.userHome',compact('candidat'));
             }
             elseif ($usertype=='admin') {
-                return view('admin.adminHome');
+                $candidat = Candidat::all();
+                return view('admin.adminHome',compact('candidat'));
             }
             else {
                 return redirect()->back();
@@ -65,7 +68,7 @@ class HomeController extends Controller
      */
     public function show($id)
     {
-        //
+        return view('admin.candidat_programme');
     }
 
     /**

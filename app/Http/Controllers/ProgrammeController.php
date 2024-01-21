@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Vote;
 use App\Models\Programme;
 use Illuminate\Http\Request;
 
@@ -81,5 +82,52 @@ class ProgrammeController extends Controller
     public function destroy(Programme $programme)
     {
         //
+    }
+    public function showDetails($id)
+    {
+        $programme = Programme::findOrFail($id);
+        return view('admin.programmes.details', compact('programme'));
+    }
+
+    public function voterPositif($id)
+    {
+        $programme = Programme::findOrFail($id);
+        $existingVote = Vote::where('user_id', auth()->id())
+                        ->where('programme_id', $programme->id)
+                        ->first();
+                        if (!$existingVote) {
+                            // Créez un nouveau vote positif
+                            $vote = new Vote();
+                            $vote->user_id = auth()->id();
+                            $vote->programme_id = $programme->id;
+                            $vote->vote = 'positif';
+                            $vote->save();
+                    
+                            // Incrémentez le compteur de votes positifs du programme
+                            $programme->votes_positifs += 1;
+                            $programme->save();
+                        }
+                        return redirect()->back();
+    }
+    public function voterNegatif($id)
+    {
+        $programme = Programme::findOrFail($id);
+        $existingVote = Vote::where('user_id', auth()->id())
+                        ->where('programme_id', $programme->id)
+                        ->first();
+                        if (!$existingVote) {
+                            // Créez un nouveau vote négatif
+                            $vote = new Vote();
+                            $vote->user_id = auth()->id();
+                            $vote->programme_id = $programme->id;
+                            $vote->vote = 'negatif';
+                            $vote->save();
+                    
+                            // Incrémentez le compteur de votes négatifs du programme
+                            $programme->votes_negatifs += 1;
+                            $programme->save();
+                        }
+                    
+                        return redirect()->back();
     }
 }

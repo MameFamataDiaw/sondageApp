@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string("nom");
             $table->string("prenom");
             $table->string("parti");
-            $table->string("programme");
             $table->string("name");
             $table->string("usertype");
             $table->string("user_id");

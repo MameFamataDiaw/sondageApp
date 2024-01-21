@@ -44,11 +44,7 @@
                         <input type="text" name="parti" id="" class="form-control"> 
                     </div>
                     <div class="form-group">
-                        <label for="">Programme</label>
-                        <input type="text" name="programme" id="" class="form-control"> 
-                    </div>
-                    <div class="form-group">
-                        <button class="btn btn-success">Enregistrer</button>  
+                        <button class="btn btn-success">Enregistrer</button>
                     </div>
                 </form>
             </div>

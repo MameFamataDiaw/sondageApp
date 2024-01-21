@@ -14,4 +14,9 @@ class Candidat extends Model
     public function programme(){
         return $this->hasMany(Programme::class);
     }
+
+    public function votes()
+    {
+        return $this->hasMany(Vote::class);
+    }
 }

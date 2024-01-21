@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Secteur;
 use App\Models\Candidat;
+use App\Models\Programme;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -15,7 +17,8 @@ class AdminController extends Controller
      */
     public function index()
     {
-        return view('admin.programmes.listeProgrammes');
+        $programmesParSecteur = Programme::with('secteur')->get();
+        return view('admin.programmes.listeProgrammes',compact('programmesParSecteur'));
     }
     public function liste()
     {
@@ -30,8 +33,16 @@ class AdminController extends Controller
      */
     public function create()
     {
-        return view('admin.programmes.ajouterProgramme');
+        $candidat = Candidat::all();
+        $secteur = Secteur::all();
+        return view('admin.programmes.ajouterProgramme',compact('candidat','secteur'));
     }
+    // public function createSecteur()
+    // {
+    //     $secteur = Secteur::all();
+    //     return view('admin.secteur.listeSecteurs',compact('secteur'));
+    // }
+
     public function ajouter()
     {
         return view('admin.candidats.ajouterCandidat');
@@ -43,9 +54,30 @@ class AdminController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
-        //
+
+     public function store(Request $request)
+     {
+        $secteurId = $request->input('secteur_id');
+        if (!$secteurId && $request->filled('nouveau_secteur')) {
+            $nouveauSecteur = new Secteur();
+            $nouveauSecteur->nomSecteur = $request->input('nouveau_secteur');
+            $nouveauSecteur->save();
+        
+            $secteurId = $nouveauSecteur->id;
+        }
+
+        // dd('secteurId après condition:', $secteurId);
+
+        $programme = new Programme;
+        $programme->titre = $request->titre;
+        $programme->contenu = $request->contenu;
+        $programme->candidat_id = $request->candidat_id;
+        $programme->secteur_id = $secteurId;
+
+        $programme->save();
+
+        return redirect()->back()->with('message', 'Programme enregistré avec succès');
+        // dd($secteurId, $programme);
     }
     public function storeCandidat(Request $request)
     {
@@ -59,7 +91,6 @@ class AdminController extends Controller
         $candidat->prenom = $request->prenom;
         $candidat->nom = $request->nom;
         $candidat->parti = $request->parti;
-        $candidat->programme = $request->programme;
         $candidat->user_id = $userid;
         $candidat->name = $name;
         $candidat->usertype = $usertype;
@@ -87,7 +118,15 @@ class AdminController extends Controller
      */
     public function edit($id)
     {
-        //
+        $programme=Programme::find($id);
+        $secteur = Secteur::all();
+        return view('admin.programmes.modifierProgramme',compact('programme','secteur'));
+    }
+
+    public function editCandidat($id)
+    {
+        $candidat=Candidat::find($id);
+        return view('admin.candidats.modifierCandidat',compact('candidat'));
     }
 
     /**
@@ -99,9 +138,39 @@ class AdminController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
-    }
 
+        // Validation des données
+        $request->validate([
+            'titre' => 'required',
+            'contenu' => 'required',
+            'secteur_id' => 'required|exists:secteurs,id',
+            'candidat_id' => 'required',
+        ]);
+
+        $programme = Programme::find($id);
+
+        if (!$programme) {
+            return redirect()->back()->with('error', 'Programme not found');
+        }
+
+        $programme->titre=$request->titre;
+        $programme->contenu=$request->contenu;
+        $programme->secteur_id=$request->secteur_id;
+        $programme->candidat_id=$request->candidat_id;
+        $programme->save();
+        return redirect()->back()->with('message','programme updated successfully');
+    }
+    public function updateCandidat(Request $request, $id)
+    {
+        $candidat = Candidat::find($id);
+        $candidat->photo=$request->photo;
+        $candidat->prenom=$request->prenom;
+        $candidat->nom=$request->nom;
+        $candidat->parti=$request->parti;
+        $candidat->programme=$request->programme;
+        $candidat->save();
+        return redirect()->back()->with('message','candidat updated successfully');
+    }
     /**
      * Remove the specified resource from storage.
      *
@@ -110,12 +179,27 @@ class AdminController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $programme = Programme::find($id);
+        $programme->delete();
+        return redirect()->back()->with('message','programme deleted successfully');
     }
     public function deleteCandidat($id)
     {
         $candidat = Candidat::find($id);
         $candidat->delete();
         return redirect()->back()->with('message','candidat deleted successfully');
+
     }
+    public function programmeParCandidatA(Candidat $candidat)
+    {
+        $programmesParSecteur = Programme::where('candidat_id', $candidat->id)->with('secteur')->get();
+        return view('admin.programmes.programmeParCandidatA', compact('programmesParSecteur', 'candidat'));
+    }
+
+
+    // public function showDetails($id)
+    // {
+    //     $programme = Programme::findOrFail($id);
+    //     return view('admin.programmes.details', compact('programme'));
+    // }
 }

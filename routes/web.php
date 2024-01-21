@@ -1,9 +1,13 @@
 <?php
 
-use App\Http\Controllers\AdminController;
+use App\Models\UserSimple;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\VoteController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProgrammeController;
+use App\Http\Controllers\UserSimpleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,6 +40,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Route::middleware(['user'])->group(function () {
+//     Route::get('/user/body', 'UserSimpleController@body')->name('user.body');
+// });
+
 require __DIR__.'/auth.php';
 
 //Route::resource('programmes', AdminController::class);
@@ -43,7 +51,32 @@ route::get('/listeCandidats',[AdminController::class,'liste']);
 route::get('/ajouterCandidat',[AdminController::class,'ajouter']);
 route::post('/ajouterCandidat',[AdminController::class,'storeCandidat']);
 route::get('/deleteCandidat/{id}',[AdminController::class,'deleteCandidat']);
+route::get('/modifierCandidat/{id}',[AdminController::class,'editCandidat']);
+route::post('/updateCandidat/{id}',[AdminController::class,'updateCandidat']);
 
-route::get('/listeProgrammes',[AdminController::class,'index']);
-route::get('/ajouterProgramme',[AdminController::class,'create']);
-route::get('/programmePage',[AdminController::class,'index']);
+route::get('/listeProgrammes',[AdminController::class,'index']);//listeProgrammes
+route::get('/ajouterProgramme',[AdminController::class,'create']);//formAjout
+// route::get('/programmePage',[AdminController::class,'index']);
+route::post('/ajouterProgramme',[AdminController::class,'store']);
+route::get('/deleteProgramme/{id}',[AdminController::class,'destroy']);
+route::get('/modifierProgramme/{id}',[AdminController::class,'edit']);
+route::post('/updateProgramme/{id}',[AdminController::class,'update']);
+
+route::get('/candidat_programme/{id}',[HomeController::class,'show']);
+
+route::get('/listeSecteurs',[AdminController::class,'createSecteur']);
+
+route::get('/listeCandidatsUser',[UserSimpleController::class,'index']);
+route::get('/listeProgrammesUser',[UserSimpleController::class,'indexP']);
+
+route::post('/voterPositif/{programme}',[UserSimpleController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
+route::post('/voterNegatif/{programme}',[UserSimpleController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');
+
+Route::get('/programmes-par-candidat/{candidat}', [UserSimpleController::class, 'programmesParCandidat'])->name('programmesParCandidat');
+Route::get('/programmes-par-candidat/{candidat}', [AdminController::class, 'programmeParCandidatA'])->name('programmeParCandidatA');
+
+// Route::get('/programme/{id}/details', [ProgrammeController::class, 'showDetails'])->name('admin.programmes.details');
+Route::get('/programme/{id}/details', [UserSimpleController::class, 'showDetails'])->name('user.detailsProgrammeUser');
+
+Route::post('/voter-positif/{id}', [VoteController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
+Route::post('/voter-negatif/{id}', [VoteController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');

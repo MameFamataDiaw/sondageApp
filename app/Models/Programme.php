@@ -9,12 +9,20 @@ class Programme extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'secteur',
         'titre',
         'contenu',
-        'candidat_id'];
+        'candidat_id',
+        'secteur_id'];
 
     public function candidat(){
         return $this->belongsTo(Candidat::class);
+    }
+    public function secteur(){
+        return $this->belongsTo(Secteur::class,'secteur_id');
+    }
+
+    public function votes()
+    {
+        return $this->hasMany(Vote::class);
     }
 }
