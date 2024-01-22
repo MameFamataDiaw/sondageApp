@@ -43,7 +43,7 @@
                         <td>{{$candidats->nom}}</td>
                         <td>{{$candidats->parti}}</td>
                         <td>
-                          <a href="{{ route('user.programmesParCandidat', $candidats->id) }}" class="btn btn-primary">Voir les programmes</a>
+                          <a href="{{ route('programmesParCandidat', $candidats->id) }}" class="btn btn-primary">Voir les programmes</a>
                       </td>
                     </tr>
                     @endforeach

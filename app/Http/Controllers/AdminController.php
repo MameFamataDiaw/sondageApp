@@ -58,12 +58,18 @@ class AdminController extends Controller
      public function store(Request $request)
      {
         $secteurId = $request->input('secteur_id');
+        $disableDropdown = false;  // Initialiser la variable
+
+        // Si le secteur_id n'est pas défini, vérifiez le champ nouveau_secteur
         if (!$secteurId && $request->filled('nouveau_secteur')) {
-            $nouveauSecteur = new Secteur();
-            $nouveauSecteur->nomSecteur = $request->input('nouveau_secteur');
-            $nouveauSecteur->save();
-        
+            // Créer un nouveau secteur et récupérer son ID
+            $nouveauSecteur = Secteur::create(['nomSecteur' => $request->input('nouveau_secteur')]);
+            // dd($nouveauSecteur);
             $secteurId = $nouveauSecteur->id;
+
+            // Désactiver la liste déroulante
+            $disableDropdown = true;
+
         }
 
         // dd('secteurId après condition:', $secteurId);
@@ -76,7 +82,13 @@ class AdminController extends Controller
 
         $programme->save();
 
-        return redirect()->back()->with('message', 'Programme enregistré avec succès');
+        // Récupérez à nouveau la liste des secteurs après avoir ajouté un nouveau secteur
+        $secteurList = Secteur::all();
+
+        // Ajouter la liste mise à jour des secteurs à la session
+        session()->flash('secteur', $secteurList);
+
+        return redirect()->back()->with(['message', 'Programme enregistré avec succès', 'disableDropdown' => $disableDropdown]);
         // dd($secteurId, $programme);
     }
     public function storeCandidat(Request $request)

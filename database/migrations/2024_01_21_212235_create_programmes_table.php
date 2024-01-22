@@ -13,11 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('votes', function (Blueprint $table) {
+        Schema::create('programmes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('programme_id')->constrained();
-            $table->enum('vote',['like','dislike']);
+            $table->string('titre');
+            $table->longText('contenu');
+            $table->foreignId('candidat_id');
+            $table->foreignId('secteur_id')->constrained('secteurs');
             $table->timestamps();
         });
     }
@@ -29,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('votes');
+        Schema::dropIfExists('programmes');
     }
 };

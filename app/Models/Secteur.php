@@ -9,7 +9,9 @@ class Secteur extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'nomSecteur'
+    ];
 
     public function programmes(){
         return $this->hasMany(Programme::class);

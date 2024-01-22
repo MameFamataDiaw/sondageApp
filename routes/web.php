@@ -72,7 +72,7 @@ route::get('/listeProgrammesUser',[UserSimpleController::class,'indexP']);
 route::post('/voterPositif/{programme}',[UserSimpleController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
 route::post('/voterNegatif/{programme}',[UserSimpleController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');
 
-Route::get('/programmes-par-candidat/{candidat}', [UserSimpleController::class, 'programmesParCandidat'])->name('programmesParCandidat');
+Route::get('/programmesParCandidat/{candidat}', [UserSimpleController::class, 'programmesParCandidat'])->name('programmesParCandidat');
 Route::get('/programmes-par-candidat/{candidat}', [AdminController::class, 'programmeParCandidatA'])->name('programmeParCandidatA');
 
 // Route::get('/programme/{id}/details', [ProgrammeController::class, 'showDetails'])->name('admin.programmes.details');
