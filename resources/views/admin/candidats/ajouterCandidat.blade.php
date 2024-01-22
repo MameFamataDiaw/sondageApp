@@ -41,7 +41,8 @@
                     </div>
                     <div class="form-group">
                         <label for=""> Nom Parti</label>
-                        <input type="text" name="parti" id="" class="form-control"> 
+                        <input wire:model="parti" type="text" name="parti" id="" class="form-control"> 
+                        <livewire:check-parti />
                     </div>
                     <div class="form-group">
                         <button class="btn btn-success">Enregistrer</button>

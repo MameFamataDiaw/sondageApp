@@ -23,7 +23,7 @@
                     {{-- <p>{{ $programme->votes_positifs }}</p>
                     <p>{{ $programme->votes_negatifs }}</p> --}}
                     <p>Candidat ID: {{ $programme->candidat_id }}</p>
-                    <div class="title"><strong>Actions</strong></div>
+                    {{-- <div class="title"><strong>Actions</strong></div>
                     <form method="post" action="{{ route('voterPositif', $programme->id) }}">
                         @csrf
                         <button type="submit" class="btn btn-success">J'aime</button>
@@ -32,7 +32,7 @@
                     <form method="post" action="{{ route('voterNegatif', $programme->id) }}">
                         @csrf
                         <button type="submit" class="btn btn-danger">Je n'aime pas</button>
-                    </form>
+                    </form> --}}
                 </div>
                 
             </div>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\UserSimple;
+use App\Http\Livewire\VoteComponent;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\VoteController;
@@ -78,5 +79,14 @@ Route::get('/programmes-par-candidat/{candidat}', [AdminController::class, 'prog
 // Route::get('/programme/{id}/details', [ProgrammeController::class, 'showDetails'])->name('admin.programmes.details');
 Route::get('/programme/{id}/details', [UserSimpleController::class, 'showDetails'])->name('user.detailsProgrammeUser');
 
-Route::post('/voter-positif/{id}', [VoteController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
-Route::post('/voter-negatif/{id}', [VoteController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');
+Route::middleware(['auth'])->group(function (){
+    Route::post('/programmes/{programme}/like', 'VoteController@like')->name('programmes.like');
+    Route::post('/programmes/{programme}/dislike', 'VoteController@dislike')->name('programmes.dislike');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/vote', VoteComponent::class)->name('vote');
+});
+
+// Route::post('/voter-positif/{id}', [VoteController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
+// Route::post('/voter-negatif/{id}', [VoteController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');

@@ -98,24 +98,24 @@ class UserSimpleController extends Controller
         return view('user.detailsProgrammeUser', compact('programme'));
     }
 
-    public function voterPositif(Programme $programme)
-    {
-            auth()->user()->votes()->updateOrCreate(
-            ['programme_id' => $programme->id],
-            ['vote' => 'like']
-        );
+    // public function voterPositif(Programme $programme)
+    // {
+    //         auth()->user()->votes()->updateOrCreate(
+    //         ['programme_id' => $programme->id],
+    //         ['vote' => 'like']
+    //     );
 
-        return redirect()->back();
-    }
-    public function voterNegatif(Programme $programme)
-    {
-        auth()->user()->votes()->updateOrCreate(
-            ['programme_id' => $programme->id],
-            ['vote' => 'dislike']
-        );
+    //     return redirect()->back();
+    // }
+    // public function voterNegatif(Programme $programme)
+    // {
+    //     auth()->user()->votes()->updateOrCreate(
+    //         ['programme_id' => $programme->id],
+    //         ['vote' => 'dislike']
+    //     );
 
-    return redirect()->back();
-    }
+    // return redirect()->back();
+    // }
 
     public function programmesParCandidat(Candidat $candidat)
     {

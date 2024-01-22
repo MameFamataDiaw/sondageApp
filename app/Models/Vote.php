@@ -9,7 +9,7 @@ class Vote extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'programme_id', 'vote'];
+    protected $fillable = ['user_id', 'programme_id', 'vote_type'];
 
     public function userSimple()
     {

@@ -32,10 +32,12 @@
                                   <th>Titre</th>
                                   <th>Nom du candidat</th>
                                   <th>Contenu du programme</th>
-                                  <th>Aimer</th>
+                                  <th>Likes</th>
+                                  <th>Dislikes</th>
+                                  {{-- <th>Aimer</th>
                                   <th>Ne pas aimer</th>
                                   <th>votes positifs</th>
-                                  <th>votes negatifs</th>
+                                  <th>votes negatifs</th> --}}
                               </tr>
                           </thead>
                           <tbody>
@@ -49,8 +51,12 @@
                                         @if (strlen($programmes->contenu) > 5)
                                             <a href="{{ route('user.detailsProgrammeUser', $programmes->id) }}">Voir plus</a>
                                         @endif
-                                    </td>
-                                      <td>{{ $programmes->votes_positifs }}</td>
+                                      </td>
+                                      <td>{{ $programmes->likes }}</td>
+                                      <td>{{ $programmes->dislikes }}</td>
+                                      <button wire:click="like({{ $programmes->id }})">J'aime</button>
+                                      <button wire:click="dislike({{ $programmes->id }})">Je n'aime pas</button>
+                                      {{-- <td>{{ $programmes->votes_positifs }}</td>
                                       <td>{{ $programmes->votes_negatifs }}</td>
                                       <td>
                                         @if (auth()->check() && auth()->user()->votes && auth()->user()->votes->where('programme_id', $programmes->id)->isEmpty())
@@ -67,7 +73,7 @@
                                                 <button type="submit" class="btn btn-danger">Je n'aime pas</button>
                                             </form>
                                         @endif
-                                    </td>
+                                    </td> --}}
                                     </tr>
                               @endforeach
                           </tbody>

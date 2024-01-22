@@ -109,13 +109,10 @@ class AdminController extends Controller
         $usertype = $user->usertype;
 
         $request->validate([
-            'photo' => 'required', 
+            'photo' => 'required',
             'prenom' => 'required|string',
             'nom' => 'required|string',
-            'parti' => [
-                'required',
-                Rule::unique('candidats','parti'),
-            ],
+            'parti' => 'required|string|unique:candidats,parti',
         ]);
 
         $candidat = new Candidat;

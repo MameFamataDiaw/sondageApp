@@ -13,6 +13,9 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @livewireStyles
+        @livewire('vote-component')
+        @livewireScripts
     </head>
     <body class="font-sans antialiased">
         <div class="">
