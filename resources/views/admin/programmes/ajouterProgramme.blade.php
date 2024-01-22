@@ -17,6 +17,11 @@
           <div class="block">
             <div class="title"><strong class="d-block">Ajouter un un programme</strong></div>
             <div class="block-body">
+              @if (session('error'))
+                  <div class="alert alert-dandger">
+                    {{ session('error') }}
+                  </div>
+              @endif
               <form class="form-horizontal" action="{{url('ajouterProgramme')}}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="form-group row">

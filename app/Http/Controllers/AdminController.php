@@ -6,6 +6,7 @@ use App\Models\Secteur;
 use App\Models\Candidat;
 use App\Models\Programme;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
@@ -57,6 +58,14 @@ class AdminController extends Controller
 
      public function store(Request $request)
      {
+        // Vérifier si le candidat a déjà un programme dans le secteur sélectionné
+        $existingProgram = Programme::where('candidat_id', $request->candidat_id)->where('secteur_id', $request->secteur_id)->first();
+
+        // Si un programme existe déjà, renvoyer une erreur
+        if ($existingProgram) {
+            return redirect()->back()->with('error', 'Le candidat a deja un programme dans ce s ecteur.');
+        }
+
         $secteurId = $request->input('secteur_id');
         $disableDropdown = false;  // Initialiser la variable
 
@@ -74,6 +83,7 @@ class AdminController extends Controller
 
         // dd('secteurId après condition:', $secteurId);
 
+        //Creer le programme
         $programme = new Programme;
         $programme->titre = $request->titre;
         $programme->contenu = $request->contenu;
@@ -97,6 +107,16 @@ class AdminController extends Controller
         $userid = $user->id;
         $name = $user->name;
         $usertype = $user->usertype;
+
+        $request->validate([
+            'photo' => 'required', 
+            'prenom' => 'required|string',
+            'nom' => 'required|string',
+            'parti' => [
+                'required',
+                Rule::unique('candidats','parti'),
+            ],
+        ]);
 
         $candidat = new Candidat;
         $candidat->photo = $request->photo;
