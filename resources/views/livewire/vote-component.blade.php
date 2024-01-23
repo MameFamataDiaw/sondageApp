@@ -1,4 +1,4 @@
-<div>
+{{-- <div>
 @foreach ($programme as $programmes)
 <div class="table-responsive">
     <table class="table table-striped table-hover">
@@ -34,4 +34,4 @@
     </table>
 </div>
 @endforeach
-</div>
+</div> --}}

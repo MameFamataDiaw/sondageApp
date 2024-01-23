@@ -70,8 +70,8 @@ route::get('/listeSecteurs',[AdminController::class,'createSecteur']);
 route::get('/listeCandidatsUser',[UserSimpleController::class,'index']);
 route::get('/listeProgrammesUser',[UserSimpleController::class,'indexP']);
 
-route::post('/voterPositif/{programme}',[UserSimpleController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
-route::post('/voterNegatif/{programme}',[UserSimpleController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');
+// route::post('/voterPositif/{programme}',[UserSimpleController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
+// route::post('/voterNegatif/{programme}',[UserSimpleController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');
 
 Route::get('/programmesParCandidat/{candidat}', [UserSimpleController::class, 'programmesParCandidat'])->name('programmesParCandidat');
 Route::get('/programmes-par-candidat/{candidat}', [AdminController::class, 'programmeParCandidatA'])->name('programmeParCandidatA');
@@ -79,14 +79,19 @@ Route::get('/programmes-par-candidat/{candidat}', [AdminController::class, 'prog
 // Route::get('/programme/{id}/details', [ProgrammeController::class, 'showDetails'])->name('admin.programmes.details');
 Route::get('/programme/{id}/details', [UserSimpleController::class, 'showDetails'])->name('user.detailsProgrammeUser');
 
-Route::middleware(['auth'])->group(function (){
-    Route::post('/programmes/{programme}/like', 'VoteController@like')->name('programmes.like');
-    Route::post('/programmes/{programme}/dislike', 'VoteController@dislike')->name('programmes.dislike');
-});
+Route::post('/like/{programmeId}', [VoteController::class, 'like'])->name('like')->middleware('auth');
+Route::post('/dislike/{programmeId}', [VoteController::class, 'dislike'])->name('dislike')->middleware('auth');
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/vote', VoteComponent::class)->name('vote');
-});
+
+
+// Route::middleware(['auth'])->group(function (){
+//     Route::post('/programmes/{programme}/like', 'VoteController@like')->name('programmes.like');
+//     Route::post('/programmes/{programme}/dislike', 'VoteController@dislike')->name('programmes.dislike');
+// });
+
+// Route::middleware(['auth'])->group(function () {
+//     Route::get('/vote', VoteComponent::class)->name('vote');
+// });
 
 // Route::post('/voter-positif/{id}', [VoteController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
 // Route::post('/voter-negatif/{id}', [VoteController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');

@@ -18,8 +18,9 @@ class HomeController extends Controller
      */
     public function index()
     {
-        if (Auth::id()) {
-            $usertype=Auth()->user()->usertype;
+        $user = Auth::user();
+        if ($user) {
+            $usertype=$user->usertype;
 
             if ($usertype=='user') {
                 $candidat = Candidat::all();

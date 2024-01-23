@@ -5,7 +5,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" 
     integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" 
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     @include('user.css')
   </head>
   <body>
@@ -34,10 +34,8 @@
                                   <th>Contenu du programme</th>
                                   <th>Likes</th>
                                   <th>Dislikes</th>
-                                  {{-- <th>Aimer</th>
-                                  <th>Ne pas aimer</th>
-                                  <th>votes positifs</th>
-                                  <th>votes negatifs</th> --}}
+                                  <th>Action</th>
+                                  <th>Action</th>
                               </tr>
                           </thead>
                           <tbody>
@@ -45,35 +43,25 @@
                                   <tr>
                                       <td>{{ $programmes->id }}</td>
                                       <td>{{ $programmes->titre }}</td>
-                                      <td>{{ $programmes->candidat_id }}</td>
+                                      <td>{{ $programmes->candidat->nom }}</td>
                                       <td>
                                         {{ Str::limit($programmes->contenu, 5) }}
                                         @if (strlen($programmes->contenu) > 5)
                                             <a href="{{ route('user.detailsProgrammeUser', $programmes->id) }}">Voir plus</a>
                                         @endif
                                       </td>
-                                      <td>{{ $programmes->likes }}</td>
-                                      <td>{{ $programmes->dislikes }}</td>
-                                      <button wire:click="like({{ $programmes->id }})">J'aime</button>
-                                      <button wire:click="dislike({{ $programmes->id }})">Je n'aime pas</button>
-                                      {{-- <td>{{ $programmes->votes_positifs }}</td>
-                                      <td>{{ $programmes->votes_negatifs }}</td>
                                       <td>
-                                        @if (auth()->check() && auth()->user()->votes && auth()->user()->votes->where('programme_id', $programmes->id)->isEmpty())
-                                            <form method="post" action="{{ route('voterPositif', $programmes->id) }}">
-                                                @csrf
-                                                <button type="submit" class="btn btn-success">J'aime</button>
-                                            </form>
-                                        @endif
-                                    </td>
-                                    <td>
-                                        @if (auth()->check() && auth()->user()->votes && auth()->user()->votes->where('programme_id', $programmes->id)->isEmpty())
-                                            <form method="post" action="{{ route('voterNegatif', $programmes->id) }}">
-                                                @csrf
-                                                <button type="submit" class="btn btn-danger">Je n'aime pas</button>
-                                            </form>
-                                        @endif
-                                    </td> --}}
+                                        <span id="likes{{ $programmes->id }}">{{ $programmes->likes }}</span>
+                                      </td>
+                                      <td>
+                                        <span id="dislikes{{ $programmes->id }}">{{ $programmes->dislikes }}</span>
+                                      </td>
+                                      <td>
+                                        <button class="btn btn-primary" onclick="likeProgramme({{ $programmes->id }})">J'aime</button>
+                                      </td>
+                                      <td>
+                                        <button class="btn btn-primary" onclick="dislikeProgramme({{ $programmes->id }})">Je n'aime pas</button>
+                                      </td>
                                     </tr>
                               @endforeach
                           </tbody>
@@ -86,5 +74,93 @@
       
       </div>
         @include('admin.footer')
+        <script>
+          function likeProgramme(programmeId) {
+            axios.post(`/like/${programmeId}`)
+                .then(response => {
+                    if (response.data.alreadyVoted) {
+                        showAlert("Erreur", "Vous avez déjà voté pour ce programme.","error");
+                    } else {
+                        updateLikes(programmeId, response.data.likes);
+                        showAlert("Succès!", "Vous avez aimé ce programme.", "success");
+                    }
+                })
+                .catch(error => {
+                    handleVoteError(error);
+                });
+          }
+      
+          function dislikeProgramme(programmeId) {
+            axios.post(`/dislike/${programmeId}`)
+                .then(response => {
+                    if (response.data.alreadyVoted) {
+                        showAlert("Erreur", "Vous avez déjà voté pour ce programme.","error");
+                    } else {
+                        updateDislikes(programmeId, response.data.dislikes);
+                        showAlert("Succès!", "Vous n'avez pas aimé ce programme.", "success");
+                    }
+                })
+                .catch(error => {
+                    handleVoteError(error);
+                });
+        }
+      
+          function updateLikes(programmeId, likesCount) {
+              document.getElementById(`likes${programmeId}`).innerText = likesCount;
+          }
+      
+          function updateDislikes(programmeId, dislikesCount) {
+            
+              document.getElementById(`dislikes${programmeId}`).innerText = dislikesCount;
+          }
+      
+          function handleVoteError(error) {
+              // Gérer les erreurs ici
+              console.error('Erreur lors de la requête Ajax :', error);
+              showAlert("Erreur", "Une erreur s'est produite lors du vote.","error");
+          }
+
+          function showAlert(title, message, type) {
+              swal(title, message, type);
+          }
+      </script>
+      
+
+        {{-- <script>
+            function likeProgramme(programmeId) {
+            axios.post(`/like/${programmeId}`)
+                .then(response => {
+                    updateLikes(programmeId, response.data.likes);
+                    swal("Succès!", "Vous avez aimé ce programme.", "success");
+                })
+                .catch(error => {
+                  handleVoteError(error);
+                });
+            }
+
+            function dislikeProgramme(programmeId) {
+              axios.post(`/dislike/${programmeId}`)
+                  .then(response => {
+                      updateDislikes(programmeId, response.data.dislikes);
+                      swal("Succès!", "Vous n'avez pas aimé ce programme.", "success");
+                  })
+                  .catch(error => {
+                    handleVoteError(error);
+                  });
+            }
+            function updateLikes(programmeId, likesCount) {
+                document.getElementById(`likes${programmeId}`).innerText = likesCount;
+            }
+
+            function updateDislikes(programmeId, dislikesCount) {
+                document.getElementById(`dislikes${programmeId}`).innerText = dislikesCount;
+            }
+
+            function handleVoteError(error) {
+                // Gérer les erreurs ici
+                console.error('Erreur lors de la requête Ajax :', error);
+                swal("Erreur", "Une erreur s'est produite lors du vote.", "error");
+            }
+        </script> --}}
   </body>
 </html>
