@@ -31,7 +31,12 @@
                                 <tr>
                                     <td>{{ $programme->secteur->nomSecteur }}</td>
                                     <td>{{ $programme->titre }}</td>
-                                    <td>{{ $programme->contenu }}</td>
+                                    <td>
+                                      {{ Str::limit($programme->contenu, 5) }}
+                                      @if (strlen($programme->contenu) > 5)
+                                          <a href="{{ route('user.detailsProgrammeUser', $programme->id) }}">Voir le contenu</a>
+                                      @endif
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

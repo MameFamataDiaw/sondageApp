@@ -58,12 +58,12 @@
                         <input id="inputHorizontalSuccess" type="text" name="parti" value="{{$candidat->parti}}" placeholder="" class="form-control form-control-success">
                     </div>
                   </div>
-                  <div class="form-group row">
+                  {{-- <div class="form-group row">
                     <label class="col-sm-3 form-control-label">Programme</label>
                     <div class="col-sm-9">
                         <input id="inputHorizontalSuccess" type="text" name="programme" value="{{$candidat->programme}}" placeholder="" class="form-control form-control-success">
                     </div>
-                  </div>
+                  </div> --}}
                   <div class="form-group row">
                     <div class="col-sm-9 ml-auto">
                       <button type="submit" class="btn btn-secondary">Annuler</button>

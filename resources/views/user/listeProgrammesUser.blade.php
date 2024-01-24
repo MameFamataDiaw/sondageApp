@@ -45,7 +45,7 @@
                                       <td>
                                         {{ Str::limit($programmes->contenu, 5) }}
                                         @if (strlen($programmes->contenu) > 5)
-                                            <a href="{{ route('user.detailsProgrammeUser', $programmes->id) }}">Voir plus</a>
+                                            <a href="{{ route('user.detailsProgrammeUser', $programmes->id) }}">Voir le contenu</a>
                                         @endif
                                       </td>
                                       <td>

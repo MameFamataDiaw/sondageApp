@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Vote;
 use App\Models\Secteur;
 use App\Models\Candidat;
 use App\Models\Programme;
@@ -196,7 +197,7 @@ class AdminController extends Controller
         $candidat->prenom=$request->prenom;
         $candidat->nom=$request->nom;
         $candidat->parti=$request->parti;
-        $candidat->programme=$request->programme;
+        // $candidat->programme=$request->programme;
         $candidat->save();
         return redirect()->back()->with('message','candidat updated successfully');
     }
@@ -225,6 +226,13 @@ class AdminController extends Controller
         return view('admin.programmes.programmeParCandidatA', compact('programmesParSecteur', 'candidat'));
     }
 
+    public function showVotes($programmeId)
+    {
+        $programme = Programme::findOrFail($programmeId);
+        $votes = Vote::where('programme_id', $programmeId)->with('user')->get();
+
+        return view('admin.votes.show', compact('programme', 'votes'));
+    }
 
     // public function showDetails($id)
     // {

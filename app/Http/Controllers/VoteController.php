@@ -80,5 +80,10 @@ class VoteController extends Controller
         return response()->json(['dislikes' => $programme->dislikes, 'likes' => $programme->likes]);
     }
 
-    
+    public function destroy($id)
+    {
+        $vote = Vote::find($id);
+        $vote->delete();
+        return redirect()->back()->with('message','Vote supprime avec succes');
+    }
 }

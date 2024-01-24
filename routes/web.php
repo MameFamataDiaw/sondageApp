@@ -82,16 +82,6 @@ Route::get('/programme/{id}/details', [UserSimpleController::class, 'showDetails
 Route::post('/like/{programmeId}', [VoteController::class, 'like'])->name('like')->middleware('auth');
 Route::post('/dislike/{programmeId}', [VoteController::class, 'dislike'])->name('dislike')->middleware('auth');
 
-
-
-// Route::middleware(['auth'])->group(function (){
-//     Route::post('/programmes/{programme}/like', 'VoteController@like')->name('programmes.like');
-//     Route::post('/programmes/{programme}/dislike', 'VoteController@dislike')->name('programmes.dislike');
-// });
-
-// Route::middleware(['auth'])->group(function () {
-//     Route::get('/vote', VoteComponent::class)->name('vote');
-// });
-
-// Route::post('/voter-positif/{id}', [VoteController::class, 'voterPositif'])->name('voterPositif')->middleware('auth');
-// Route::post('/voter-negatif/{id}', [VoteController::class, 'voterNegatif'])->name('voterNegatif')->middleware('auth');
+//nbre de votes par programme
+Route::get('/programme/{programmeId}/votes', [AdminController::class, 'showVotes'])->name('programme.votes');
+Route::get('/deleteVote/{id}', [VoteController::class, 'destroy'])->name('votes.destroy');

@@ -40,6 +40,7 @@
                                   <th>#</th>
                                   <th>Titre</th>
                                   <th>Nom du candidat</th>
+                                  <th colspan="2">Nb. de votes</th>
                                   <th>Supprimer</th>
                                   <th>Modifier</th>
                                   
@@ -50,13 +51,11 @@
                                   <tr>
                                       <td>{{ $programmes->id }}</td>
                                       <td>{{ $programmes->titre }}</td>
-                                      <td>{{ $programmes->candidat_id }}</td>
-                                      {{-- <td>
-                                            {{ Str::limit($programmes->contenu, 10) }}
-                                            @if (strlen($programmes->contenu) > 10)
-                                                <a href="{{ route('admin.programmes.details', $programmes->id) }}">Voir plus</a>
-                                            @endif
-                                        </td> --}}
+                                      <td>{{ $programmes->candidat->prenom }} {{ $programmes->candidat->nom }}</td>
+                                      <td>{{ $programmes->votes->count() }}</td>
+                                      <td>
+                                        <a href="{{ route('programme.votes', $programmes->id) }}">Voir les votes</a>
+                                    </td>
                                       <td>
                                           <a href="{{ url('deleteProgramme', $programmes->id) }}" class="btn btn-danger"
                                               onclick="confirmation(event)">Supprimer</a>

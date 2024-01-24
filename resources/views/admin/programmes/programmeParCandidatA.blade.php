@@ -35,6 +35,7 @@
                                 <th>Secteur</th>
                                 <th>Titre</th>
                                 <th>Contenu</th>
+                                <th colspan="2">Nb. de votes</th>
                                 <th>Supprimer</th>
                                 <th>Modifier</th>
                             </tr>
@@ -45,6 +46,10 @@
                                     <td>{{ $programme->secteur->nomSecteur }}</td>
                                     <td>{{ $programme->titre }}</td>
                                     <td>{{ $programme->contenu }}</td>
+                                    <td>{{ $programme->votes->count() }}</td>
+                                    <td>
+                                        <a href="{{ route('programme.votes', $programme->id) }}">Voir les votes</a>
+                                    </td>
                                     <td>
                                         <a href="{{ url('deleteProgramme', $programme->id) }}" class="btn btn-danger"
                                             onclick="confirmation(event)">Supprimer</a>
