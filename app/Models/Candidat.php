@@ -11,7 +11,7 @@ class Candidat extends Model
 
     protected $guarded = [];
 
-    public function programme(){
+    public function programmes(){
         return $this->hasMany(Programme::class);
     }
 

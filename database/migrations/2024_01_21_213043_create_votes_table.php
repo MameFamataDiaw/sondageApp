@@ -15,8 +15,9 @@ return new class extends Migration
     {
         Schema::create('votes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id');
-            $table->foreignId('programme_id');
+            $table->foreignId('user_id')->constrained();
+            $table->foreignId('programme_id')->constrained();
+            $table->enum('vote_type', ['like', 'dislike']);
             $table->timestamps();
         });
     }

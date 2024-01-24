@@ -2,9 +2,7 @@
 <html>
   <head>
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" 
-    integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" 
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     @include('user.css')
   </head>
@@ -57,10 +55,10 @@
                                         <span id="dislikes{{ $programmes->id }}">{{ $programmes->dislikes }}</span>
                                       </td>
                                       <td>
-                                        <button class="btn btn-primary" onclick="likeProgramme({{ $programmes->id }})">J'aime</button>
+                                        <button class="btn btn-primary" onclick="voteProgramme({{ $programmes->id }}, 'like')">J'aime</button>
                                       </td>
                                       <td>
-                                        <button class="btn btn-primary" onclick="dislikeProgramme({{ $programmes->id }})">Je n'aime pas</button>
+                                        <button class="btn btn-primary" onclick="voteProgramme({{ $programmes->id }}, 'dislike')">Je n'aime pas</button>
                                       </td>
                                     </tr>
                               @endforeach
@@ -75,92 +73,51 @@
       </div>
         @include('admin.footer')
         <script>
-          function likeProgramme(programmeId) {
-            axios.post(`/like/${programmeId}`)
-                .then(response => {
-                    if (response.data.alreadyVoted) {
-                        showAlert("Erreur", "Vous avez déjà voté pour ce programme.","error");
-                    } else {
-                        updateLikes(programmeId, response.data.likes);
-                        showAlert("Succès!", "Vous avez aimé ce programme.", "success");
-                    }
-                })
-                .catch(error => {
-                    handleVoteError(error);
-                });
+          let voteInProgress = false;
+      
+          function voteProgramme(programmeId, voteType) {
+              if (voteInProgress) {
+                  showAlert("Erreur", "Vous avez déjà voté pour ce programme.", "error");
+                  return;
+              }
+      
+              voteInProgress = true;
+      
+              axios.post(`/${voteType}/${programmeId}`)
+                  .then(response => {
+                      if (response.data.alreadyVoted) {
+                          showAlert("Erreur", "Vous avez déjà voté pour ce programme.", "error");
+                      } else {
+                          // Mettre à jour les likes et dislikes sur la vue
+                          updateVotes(programmeId, response.data.likes, response.data.dislikes);
+                          showAlert("Succès!", `Vous avez ${voteType === 'like' ? 'aimé' : 'n\'avez pas aimé'} ce programme.`, "success");
+                      }
+                  })
+                  .catch(error => {
+                      handleVoteError(error);
+                  })
+                  .finally(() => {
+                      voteInProgress = false;
+                  });
           }
       
-          function dislikeProgramme(programmeId) {
-            axios.post(`/dislike/${programmeId}`)
-                .then(response => {
-                    if (response.data.alreadyVoted) {
-                        showAlert("Erreur", "Vous avez déjà voté pour ce programme.","error");
-                    } else {
-                        updateDislikes(programmeId, response.data.dislikes);
-                        showAlert("Succès!", "Vous n'avez pas aimé ce programme.", "success");
-                    }
-                })
-                .catch(error => {
-                    handleVoteError(error);
-                });
-        }
-      
-          function updateLikes(programmeId, likesCount) {
+          function updateVotes(programmeId, likesCount, dislikesCount) {
               document.getElementById(`likes${programmeId}`).innerText = likesCount;
-          }
-      
-          function updateDislikes(programmeId, dislikesCount) {
-            
               document.getElementById(`dislikes${programmeId}`).innerText = dislikesCount;
           }
       
           function handleVoteError(error) {
-              // Gérer les erreurs ici
               console.error('Erreur lors de la requête Ajax :', error);
-              showAlert("Erreur", "Une erreur s'est produite lors du vote.","error");
+              showAlert("Erreur", "Une erreur s'est produite lors du vote.", "error");
+      
+              console.log('Error object:', error);
+              console.log('Error response data:', error.response.data);
+              console.log('Error response status:', error.response.status);  
           }
-
+      
           function showAlert(title, message, type) {
-              swal(title, message, type);
+              Swal.fire(title, message, type);
           }
       </script>
-      
-
-        {{-- <script>
-            function likeProgramme(programmeId) {
-            axios.post(`/like/${programmeId}`)
-                .then(response => {
-                    updateLikes(programmeId, response.data.likes);
-                    swal("Succès!", "Vous avez aimé ce programme.", "success");
-                })
-                .catch(error => {
-                  handleVoteError(error);
-                });
-            }
-
-            function dislikeProgramme(programmeId) {
-              axios.post(`/dislike/${programmeId}`)
-                  .then(response => {
-                      updateDislikes(programmeId, response.data.dislikes);
-                      swal("Succès!", "Vous n'avez pas aimé ce programme.", "success");
-                  })
-                  .catch(error => {
-                    handleVoteError(error);
-                  });
-            }
-            function updateLikes(programmeId, likesCount) {
-                document.getElementById(`likes${programmeId}`).innerText = likesCount;
-            }
-
-            function updateDislikes(programmeId, dislikesCount) {
-                document.getElementById(`dislikes${programmeId}`).innerText = dislikesCount;
-            }
-
-            function handleVoteError(error) {
-                // Gérer les erreurs ici
-                console.error('Erreur lors de la requête Ajax :', error);
-                swal("Erreur", "Une erreur s'est produite lors du vote.", "error");
-            }
-        </script> --}}
   </body>
 </html>

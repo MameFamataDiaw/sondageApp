@@ -12,7 +12,7 @@ class Vote extends Model
 
     protected $fillable = ['user_id', 'programme_id', 'vote_type'];
 
-    public function userSimple()
+    public function user()
     {
         return $this->belongsTo(UserSimple::class);
     }

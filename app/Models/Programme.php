@@ -26,22 +26,42 @@ class Programme extends Model
 
     public function votes()
     {
-        return $this->belongsToMany(UserSimple::class, 'votes')->withPivot('vote_type');
+        return $this->hasMany(Vote::class);
+        // return $this->belongsToMany(UserSimple::class, 'votes')->withPivot('vote_type');
     }
 
-    // public function toggleVote($voteType)
-    // {
-    //     // Vérifier le type de vote et mettre à jour les colonnes en conséquence
-    //     if ($voteType === 'like') {
-    //         $this->likes += 1;
-    //         $this->dislikes -= ($this->dislikes > 0) ? 1 : 0;
-    //     } elseif ($voteType === 'dislike') {
-    //         $this->dislikes += 1;
-    //         $this->likes -= ($this->likes > 0) ? 1 : 0;
-    //     }
+    // Dans le modèle Programme
+    public function toggleVote($userId, $voteType)
+    {
+        $existingVote = Vote::where('user_id', $userId)
+            ->where('programme_id', $this->id)
+            ->first();
 
-    //     $this->save();
-    // }
+        if ($existingVote) {
+            if ($existingVote->vote_type === $voteType) {
+                // Supprimer le vote existant s'il est du même type que le nouveau vote
+                $this->decrement($voteType . 's');
+                $existingVote->delete();
+            } else {
+                // Mettre à jour le type de vote s'il est de type différent
+                $this->decrement($existingVote->vote_type . 's');
+                $existingVote->update(['vote_type' => $voteType]);
+                $this->increment($voteType . 's');
+            }
+        } else {
+            // Ajouter un nouveau vote
+            $this->increment($voteType . 's');
+
+            Vote::create([
+                'user_id' => $userId,
+                'programme_id' => $this->id,
+                'vote_type' => $voteType,
+            ]);
+        }
+
+        return $this->$voteType . 's';
+    }
+
     
     // public function like()
     // {

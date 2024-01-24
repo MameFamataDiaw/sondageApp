@@ -16,9 +16,11 @@ return new class extends Migration
         Schema::create('programmes', function (Blueprint $table) {
             $table->id();
             $table->string('titre');
-            $table->longText('contenu');
-            $table->foreignId('candidat_id');
+            $table->text('contenu');
+            $table->foreignId('candidat_id')->constrained();
             $table->foreignId('secteur_id')->constrained('secteurs');
+            $table->unsignedBigInteger('likes')->default(0);
+            $table->unsignedBigInteger('dislikes')->default(0);
             $table->timestamps();
         });
     }
