@@ -25,6 +25,12 @@ class AdminController extends Controller
     public function liste()
     {
         $candidat = Candidat::all();
+
+        // Trier les candidats par le nombre total de likes, puis par le nombre de dislikes en cas d'égalité
+        $candidats = $candidat->sortByDesc(function ($candidat) {
+            return [$candidat->getTotalLikes(), $candidat->getTotalDislikes()];
+        });
+
         return view('admin.candidats.listeCandidats',compact('candidat'));
     }
 

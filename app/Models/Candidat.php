@@ -19,4 +19,14 @@ class Candidat extends Model
     {
         return $this->hasMany(Vote::class);
     }
+
+    public function getTotalLikes()
+    {
+        return $this->programmes()->sum('likes');
+    }
+
+    public function getTotalDislikes()
+    {
+        return $this->programmes()->sum('dislikes');
+    }
 }
