@@ -8,6 +8,7 @@ use App\Models\Candidat;
 use App\Models\Programme;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
@@ -27,9 +28,14 @@ class AdminController extends Controller
         $candidat = Candidat::all();
 
         // Trier les candidats par le nombre total de likes, puis par le nombre de dislikes en cas d'égalité
-        $candidats = $candidat->sortByDesc(function ($candidat) {
-            return [$candidat->getTotalLikes(), $candidat->getTotalDislikes()];
-        });
+        $candidat = Candidat::withCount(['programmes as total_likes' => function ($query) {
+            $query->select(DB::raw('coalesce(sum(likes), 0)'));
+        }, 'programmes as total_dislikes' => function ($query) {
+            $query->select(DB::raw('coalesce(sum(dislikes), 0)'));
+        }])
+        ->orderByDesc('total_likes')
+        ->orderBy('total_dislikes')
+        ->get();
 
         return view('admin.candidats.listeCandidats',compact('candidat'));
     }
